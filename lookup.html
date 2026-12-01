@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>零食食材與適口性查詢 - 吃貨毛孩製造所</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #f6a27e;
+      --primary-dark: #e07a5f;
+      --secondary: #81b29a;
+      --bg: #fdfaf6;
+      --card-bg: #ffffff;
+      --text-main: #3d405b;
+      --text-muted: #6b7082;
+      --border: #f0eae1;
+      --shadow: 0 8px 24px rgba(61, 64, 91, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #fff5eb 0%, #ffece4 100%);
+      padding: 36px 0 28px;
+      border-bottom: 2px dashed #f3d5c5;
+      margin-bottom: 32px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #fff;
+      color: var(--primary-dark);
+      border: 1px solid #ebd4cb;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .subtitle { color: var(--text-muted); }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background-color: #fff;
+      margin-bottom: 20px;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .info-box {
+      background-color: #fff7f2;
+      border: 1px solid #f3d5c5;
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .info-box h2 {
+      color: var(--primary-dark);
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .info-row {
+      margin-bottom: 10px;
+    }
+
+    .info-row strong {
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-btn">← 回首頁</a>
+      <h1>🔍 零食食材 & 適口性查詢</h1>
+      <p class="subtitle">選一款零食或毛孩狀況，馬上查看成分特色、保存天數與餵食小提醒！</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <label for="snackSelect">請選擇你想查詢的項目：</label>
+      <select id="snackSelect" onchange="showInfo()">
+        <option value="chicken">🍗 主子閉嘴雞肉乾</option>
+        <option value="sweetpotato">🍠 汪星人暴走地瓜條</option>
+        <option value="milk">🥛 免洗碗羊奶小饅頭</option>
+        <option value="cake">🎂 生日快樂肉肉蛋糕</option>
+        <option value="senior">🐾 牙口不好的老寶貝 / 幼犬</option>
+      </select>
+
+      <div class="info-box" id="infoBox"></div>
+    </div>
+  </main>
+
+  <script>
+    const snackData = {
+      chicken: {
+        title: '🍗 主子閉嘴雞肉乾',
+        ingredients: '100% 台灣溫體雞胸肉（無鹽、無調味）',
+        suitable: '全齡犬貓皆可，特別適合需要訓練獎勵的毛孩',
+        storage: '常溫 14 天 / 冷藏 30 天',
+        tip: '肉乾較有嚼勁，小型犬或貓咪建議用手撕成小塊再餵食喔！'
+      },
+      sweetpotato: {
+        title: '🍠 汪星人暴走地瓜條',
+        ingredients: '台農 57 號黃金地瓜',
+        suitable: '狗狗最愛（貓咪通常對地瓜比較無感），適合需要補充膳食纖維的毛孩',
+        storage: '常溫 14 天 / 冷藏 30 天',
+        tip: '天然地瓜甜味高、纖維豐富，吃太多可能會放臭屁，請適量餵食 😆'
+      },
+      milk: {
+        title: '🥛 免洗碗羊奶小饅頭',
+        ingredients: '寵物專用羊奶粉、馬鈴薯澱粉、新鮮雞蛋',
+        suitable: '全齡犬貓、幼犬幼貓、牙口不好的老寶貝',
+        storage: '常溫密封 21 天（請避免受潮）',
+        tip: '入口即化不用用力咬，但因為比較香甜，記得多準備飲用水！'
+      },
+      cake: {
+        title: '🎂 生日快樂肉肉蛋糕',
+        ingredients: '雞胸肉泥、南瓜泥、紫薯泥、無糖優格',
+        suitable: '狗狗貓咪生日派對主角',
+        storage: '需冷藏保存，3 天內食用完畢',
+        tip: '請提前 3 天預訂！建議切小塊分次吃，才不會一次吃太飽。'
+      },
+      senior: {
+        title: '🐾 牙口不好的老寶貝 / 幼犬推薦',
+        ingredients: '推薦品項：🥛 免洗碗羊奶小饅頭、🎂 肉肉蛋糕',
+        suitable: '換牙期幼犬、高齡犬貓、剛洗完牙的毛孩',
+        storage: '依各品項包裝標示為主',
+        tip: '也可以把雞肉乾泡一點點溫開水變軟再餵，一樣香噴噴！'
+      }
+    };
+
+    function showInfo() {
+      const key = document.getElementById('snackSelect').value;
+      const item = snackData[key];
+      document.getElementById('infoBox').innerHTML = `
+        <h2>${item.title}</h2>
+        <div class="info-row"><strong>🥣 主要成分：</strong>${item.ingredients}</div>
+        <div class="info-row"><strong>🐶 適合對象：</strong>${item.suitable}</div>
+        <div class="info-row"><strong>📦 保存方式：</strong>${item.storage}</div>
+        <div class="info-row"><strong>💡 餵食小提醒：</strong>${item.tip}</div>
+      `;
+    }
+
+    showInfo();
+  </script>
+</body>
+</html>
