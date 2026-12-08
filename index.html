@@ -267,9 +267,158 @@
         font-size: 1.4rem;
       }
     }
+
+    /* 頂部導覽列 */
+    .site-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background-color: #ffece4;
+      color: var(--primary-dark);
+    }
+
+    /* 毛孩試吃好評區 */
+    .reviews-section,
+    .faq-section {
+      margin-top: 48px;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .review-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .review-stars {
+      color: #f4a261;
+      font-size: 0.95rem;
+    }
+
+    .review-text {
+      color: var(--text-main);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .review-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* 常見問題 FAQ */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .faq-item summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-main);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-item summary::after {
+      content: "＋";
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .faq-item[open] summary::after {
+      content: "－";
+    }
+
+    .faq-item p {
+      margin-top: 10px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
   </style>
 </head>
 <body>
+
+  <nav class="site-nav" aria-label="主選單">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html">🐾 吃貨毛孩製造所</a>
+      <div class="nav-links">
+        <a href="index.html" class="active">首頁</a>
+        <a href="calc.html">每日零食計算機</a>
+        <a href="lookup.html">食材與適口性查詢</a>
+        <a href="order.html">LINE 訂購單</a>
+        <a href="member.html">會員專區</a>
+      </div>
+    </div>
+  </nav>
 
   <!-- 1. 最上面：店名、介紹、營業時間、訂購方式 -->
   <header>
@@ -407,6 +556,60 @@
           <li>💧 <strong>記得喝水：</strong>吃肉乾就像人類吃洋芋片，記得幫毛孩準備充足的飲用水喔！</li>
           <li>⏰ <strong>製作時間：</strong>接單後新鮮現烘，約 2–3 個工作天寄出，急單請先私訊 LINE 詢問。</li>
         </ul>
+      </div>
+    </section>
+
+    <!-- 4. 毛孩試吃心得與好評區 -->
+    <section class="reviews-section">
+      <div class="section-header">
+        <h2 class="section-title">💬 毛孩試吃心得與好評</h2>
+      </div>
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div class="review-header">
+            <span>🐶 柴犬「麻糬」媽咪</span>
+            <span class="review-stars">★★★★★</span>
+          </div>
+          <p class="review-text">平常挑食到不行，結果一打開雞肉脆片就自己坐下握手，完全被收服！</p>
+          <div class="review-meta">購買品項：原味雞胸肉脆片</div>
+        </article>
+        <article class="review-card">
+          <div class="review-header">
+            <span>🐱 橘貓「奶茶」奴才</span>
+            <span class="review-stars">★★★★★</span>
+          </div>
+          <p class="review-text">剪成小塊拿來當剪指甲獎勵超好用，成分單純沒有亂七八糟的添加物很放心。</p>
+          <div class="review-meta">購買品項：鮮嫩鮭魚鬆 / 雞肉鬆</div>
+        </article>
+        <article class="review-card">
+          <div class="review-header">
+            <span>🐶 柯基「地瓜」爸爸</span>
+            <span class="review-stars">★★★★★</span>
+          </div>
+          <p class="review-text">包裝很用心還有附乾燥劑，收到時肉乾香氣超濃，連我都差點偷吃一口。</p>
+          <div class="review-meta">購買品項：綜合試吃大禮包</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. 常見問題 FAQ -->
+    <section class="faq-section">
+      <div class="section-header">
+        <h2 class="section-title">❓ 常見問題 FAQ</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>幾個月大的幼犬、幼貓可以吃嗎？</summary>
+          <p>建議 3 個月大以上、已經開始吃固體飼料的毛孩再食用喔！如果是剛換牙的小朋友，可以把肉乾剪成小碎塊或泡一點溫水軟化再餵。</p>
+        </details>
+        <details class="faq-item">
+          <summary>一次應該餵多少才不會吃太多？</summary>
+          <p>零食建議不要超過每日總熱量的 10%。你可以直接使用我們網站上的「每日零食計算機」，輸入毛孩體重就能算出建議份量！</p>
+        </details>
+        <details class="faq-item">
+          <summary>下單後大概幾天會收到？可以面交嗎？</summary>
+          <p>接單後新鮮現烘，約 2–3 個工作天寄出，寄出後超商或宅配約 2–3 天到貨；台北捷運站也支援預約面交，歡迎在 LINE 訂購單備註。</p>
+        </details>
       </div>
     </section>
   </main>
